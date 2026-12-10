@@ -1,4 +1,12 @@
 { inputs, pkgs, ... }:
+let
+  heliumAppImageRunner = pkgs.appimage-run.overrideAttrs (previous: {
+    # Expose the Noctalia-managed policy directory inside Helium's FHS environment.
+    extraBwrapArgs = (previous.extraBwrapArgs or [ ]) ++ [
+      "--ro-bind-try /etc/chromium/policies /etc/chromium/policies"
+    ];
+  });
+in
 {
   environment.systemPackages = with pkgs; [
     # Desktop and GUI apps
@@ -13,6 +21,9 @@
     mpv
     libreoffice
     brave-origin
+    (writeShellScriptBin "helium" ''
+      exec ${heliumAppImageRunner}/bin/appimage-run "$HOME/AppImages/helium.appimage" "$@"
+    '')
 
     # CLI Utilities
     bubblewrap

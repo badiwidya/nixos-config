@@ -14,6 +14,16 @@ in
     package = inputs.noctalia.packages.${system}.default;
   };
 
+  # Noctalia updates this policy whenever the palette changes.
+  systemd.tmpfiles.settings."10-noctalia-chromium" = {
+    "/etc/chromium/policies/managed/noctalia-color.json".f = {
+      user = "badiwidya";
+      group = "users";
+      mode = "0644";
+      argument = "{}";
+    };
+  };
+
   services.displayManager.noctalia-greeter = {
     enable = true;
     passwordlessSyncUsers = [ "badiwidya" ];
