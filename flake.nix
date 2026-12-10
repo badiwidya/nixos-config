@@ -5,11 +5,17 @@
     # i.e. nixos-24.11
     # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
   outputs = inputs@{ self, nixpkgs, ... }: {
     # NOTE: 'nixos' is the default hostname
     nixosConfigurations.chaldea = nixpkgs.lib.nixosSystem {
-      modules = [ ./configuration.nix ];
+    specialArgs = { inherit inputs; };
+      modules = [ 
+        ./configuration.nix 
+      ];
     };
   };
 }
