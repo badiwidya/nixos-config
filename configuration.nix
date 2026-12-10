@@ -1,5 +1,4 @@
-{ inputs, config, lib, pkgs, ... }:
-
+{ inputs, pkgs, ... }:
 {
 
   imports = [ ./hardware-configuration.nix ];
@@ -8,6 +7,9 @@
     adw-gtk3
     adwaita-icon-theme
     bubblewrap
+
+    nil
+    nixfmt
 
     fzf
     fd
@@ -61,7 +63,7 @@
 
     brave-origin
   ];
-  
+
   fonts.packages = with pkgs; [
     inter
     noto-fonts
@@ -87,7 +89,8 @@
   programs.umbriel = {
     enable = true;
     package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    portalPackage = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel;
+    portalPackage =
+      inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel;
   };
 
   programs.noctalia = {
@@ -114,7 +117,10 @@
   users.users.badiwidya = {
     isNormalUser = true;
     shell = pkgs.zsh;
-    extraGroups = [ "wheel" "networkmanager" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ];
   };
 
   xdg.portal.extraPortals = [
@@ -151,14 +157,14 @@
   services.keyd = {
     enable = true;
     keyboards.default = {
-	ids = [ "*" ];
-	settings = {
-	  main = {
-	    rightalt = "s";
-	    capslock = "esc";
-	    esc = "capslock";
-	  };
-	};
+      ids = [ "*" ];
+      settings = {
+        main = {
+          rightalt = "s";
+          capslock = "esc";
+          esc = "capslock";
+        };
+      };
     };
   };
 
@@ -167,10 +173,15 @@
     pulse.enable = true;
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
 
   nix.settings.auto-optimise-store = true;
@@ -217,4 +228,3 @@
   system.stateVersion = "26.11"; # Did you read the comment?
 
 }
-
