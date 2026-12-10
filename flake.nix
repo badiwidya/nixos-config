@@ -1,22 +1,16 @@
 {
   inputs = {
-    # This is pointing to an unstable release.
-    # If you prefer a stable release instead, you can change the word unstable to the latest number shown here: https://nixos.org/download
-    # i.e. nixos-24.11
-    # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
   };
-  outputs = inputs@{ self, nixpkgs, ... }: {
-    # NOTE: 'nixos' is the default hostname
-    nixosConfigurations.chaldea = nixpkgs.lib.nixosSystem {
-    specialArgs = { inherit inputs; };
-      modules = [ 
-        ./configuration.nix 
-      ];
+  outputs =
+    inputs@{ nixpkgs, ... }:
+    {
+      nixosConfigurations.chaldea = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [ ./configuration.nix ];
+      };
     };
-  };
 }
-
