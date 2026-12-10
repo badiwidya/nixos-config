@@ -20,6 +20,7 @@ in
     imv
     mpv
     libreoffice
+    zathura
     brave-origin
     (writeShellScriptBin "helium" ''
       exec ${heliumAppImageRunner}/bin/appimage-run "$HOME/AppImages/helium.appimage" "$@"
