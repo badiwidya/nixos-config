@@ -74,6 +74,16 @@
     nerd-fonts.iosevka-term
   ];
 
+  programs.nh = {
+    enable = true;
+    flake = "/home/badiwidya/NixOS";
+    clean = {
+      enable = true;
+      dates = "*-*-1/3";
+      extraArgs = "--keep-since 3d --keep 5";
+    };
+  };
+
   programs.umbriel = {
     enable = true;
     package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -163,14 +173,7 @@
     extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
   };
 
-  nix = {
-    settings.auto-optimise-store = true;
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 7d";
-    };
-  };
+  nix.settings.auto-optimise-store = true;
 
   nixpkgs.config.allowUnfree = true;
 
