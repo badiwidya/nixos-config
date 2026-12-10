@@ -7,6 +7,7 @@
   environment.systemPackages = with pkgs; [
     adw-gtk3
     adwaita-icon-theme
+    bubblewrap
 
     fzf
     fd
@@ -86,6 +87,12 @@
 
   programs.nix-ld = {
     enable = true;
+    libraries = with pkgs; [
+      glib
+      oniguruma
+      icu
+      sqlite
+    ];
   };
 
   programs.appimage = {
