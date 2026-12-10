@@ -24,17 +24,28 @@ in
     pkgs.xdg-desktop-portal-gtk
   ];
 
-  fonts.packages = with pkgs; [
-    inter
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    noto-fonts-lgc-plus
-    liberation_ttf
-    corefonts
-    vista-fonts
-    nerd-fonts.iosevka-term
-  ];
+  fonts = {
+    enableDefaultPackages = false;
+
+    packages = with pkgs; [
+      inter
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
+      noto-fonts-lgc-plus
+      liberation_ttf
+      corefonts
+      vista-fonts
+      nerd-fonts.iosevka-term
+    ];
+
+    fontconfig.defaultFonts = {
+      sansSerif = [ "Inter" ];
+      serif = [ "Liberation Serif" ];
+      monospace = [ "IosevkaTerm Nerd Font Mono" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
+  };
 
   services.gnome.gnome-keyring.enable = true;
   services.gvfs.enable = true;
