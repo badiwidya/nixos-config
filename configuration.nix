@@ -6,6 +6,7 @@
 
   environment.systemPackages = with pkgs; [
     adw-gtk3
+    adwaita-icon-theme
 
     fzf
     fd
@@ -110,7 +111,10 @@
 
   services.gvfs.enable = true;
 
-  services.displayManager.noctalia-greeter.enable = true;
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    passwordlessSyncUsers = [ "badiwidya" ];
+  };
 
   hardware.bluetooth.enable = true;
 
