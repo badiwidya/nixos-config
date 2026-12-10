@@ -81,4 +81,8 @@ in
 
   services.envfs.enable = true;
   programs.gnupg.agent.enable = true;
+
+  services.logind.settings.Login = {
+    HandlePowerKey = "ignore";
+  };
 }
