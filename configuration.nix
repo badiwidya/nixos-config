@@ -2,8 +2,8 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./modules/desktop.nix
-    ./modules/software.nix
+    ./desktop.nix
+    ./software.nix
   ];
 
   boot = {
