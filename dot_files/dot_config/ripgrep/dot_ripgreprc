@@ -1,0 +1,17 @@
+--hidden
+--no-ignore-vcs
+
+# Skip dependency, build, and cache directories at any depth.
+--glob=!.git/
+--glob=!node_modules/
+--glob=!venv/
+--glob=!.venv/
+--glob=!dist/
+--glob=!build/
+--glob=!.next/
+--glob=!__pycache__/
+--glob=!.pytest_cache/
+--glob=!.mypy_cache/
+--glob=!.ruff_cache/
+
+--smart-case

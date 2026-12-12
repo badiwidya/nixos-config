@@ -1,0 +1,66 @@
+export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
+export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/.ripgreprc"
+
+setopt histignorealldups sharehistory
+HISTSIZE=1000
+SAVEHIST=1000
+HISTFILE=~/.history_zsh
+
+# Completion
+autoload -Uz compinit
+compinit
+
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+zstyle ':completion:*' completer _expand _complete _ignored _approximate
+zstyle ':completion:*' menu select=2
+zstyle ':completion::complete:*' use-cache 1
+
+# Prompt and terminal integration
+autoload -Uz add-zsh-hook vcs_info
+add-zsh-hook precmd vcs_info
+zstyle ':vcs_info:git:*' formats '%fon %B %b%%b '
+
+setopt PROMPT_SUBST
+NEWLINE=$'\n'
+PROMPT='%~ ${vcs_info_msg_0_}%f${NEWLINE}%(?.%f.%F{#E53935})%#%f '
+
+_foot_precmd() {
+    printf '\033]7;file://%s%s\033\\' "$HOST" "$PWD"
+    printf '\033]133;A\033\\'
+}
+
+add-zsh-hook precmd _foot_precmd
+[[ -r ~/.cache/terminal-sequences ]] && cat ~/.cache/terminal-sequences
+
+source <(fzf --zsh)
+_fzf_theme="${XDG_CONFIG_HOME:-$HOME/.config}/fzf/themes/noctalia.sh"
+if [[ -f "$_fzf_theme" && -r "$_fzf_theme" ]]; then
+    source "$_fzf_theme"
+fi
+unset _fzf_theme
+
+eval "$(zoxide init zsh)"
+
+alias ls='eza --icons --git --header --group-directories-first'
+alias ll='eza -al --icons --git --header --group-directories-first'
+alias lt='eza -alT --icons --header --group-directories-first --level=2'
+alias cma='chezmoi apply'
+alias cme='chezmoi edit'
+alias cmd='chezmoi diff'
+alias cmr='chezmoi re-add'
+
+# Change the shell's directory to the last directory opened in Yazi.
+y() {
+    local tmp cwd
+    tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+    command yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    if [[ "$cwd" != "$PWD" && -d "$cwd" ]]; then
+        builtin cd -- "$cwd"
+    fi
+    command rm -f -- "$tmp"
+}
+
+[[ -f "$HOME/.secrets.zsh" && -r "$HOME/.secrets.zsh" ]] && source "$HOME/.secrets.zsh" || true
+
+eval "$(fnm env --shell zsh)"

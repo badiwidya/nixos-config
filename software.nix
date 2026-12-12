@@ -40,6 +40,7 @@ in
     wget
     yazi
     zoxide
+    chezmoi
 
     # Development tools
     basedpyright

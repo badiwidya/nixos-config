@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+
+theme="${XDG_CONFIG_HOME:-$HOME/.config}/foot/themes/noctalia-dynamic.ini"
+if [ -f "$theme" ] && [ -r "$theme" ]; then
+    exec foot -s --override="include=$theme" "$@"
+fi
+
+exec foot -s "$@"
