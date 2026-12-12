@@ -40,7 +40,7 @@
     networkmanager.enable = true;
   };
 
-  services.openssh.enable = true;
+  services.openssh.enable = false;
   time.timeZone = "Asia/Jakarta";
 
   programs.zsh.enable = true;
