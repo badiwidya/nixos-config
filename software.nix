@@ -46,6 +46,12 @@ in
     typst
     typstyle
     tinymist
+    (markitdown.overridePythonAttrs (old: {
+      dependencies =
+        (old.dependencies or [ ])
+        ++ python3Packages.markitdown.optional-dependencies.pdf
+        ++ python3Packages.markitdown.optional-dependencies.docx;
+    }))
 
     # Development tools
     basedpyright
