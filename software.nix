@@ -43,6 +43,9 @@ in
     chezmoi
     delta
     bat
+    typst
+    typstyle
+    tinymist
 
     # Development tools
     basedpyright

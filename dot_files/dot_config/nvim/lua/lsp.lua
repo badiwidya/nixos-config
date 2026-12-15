@@ -38,4 +38,5 @@ vim.lsp.enable({
   -- "emmet_language_server",
   "ts_ls",
   -- "jsonls",
+  "tinymist",
 })

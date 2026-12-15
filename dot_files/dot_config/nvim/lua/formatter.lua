@@ -35,6 +35,9 @@ conform.setup({
 		html = {
 			"prettierd"
 		},
+		typst = {
+			"typstyle"
+		},
 	},
 })
 
