@@ -41,6 +41,8 @@ in
     yazi
     zoxide
     chezmoi
+    delta
+    bat
 
     # Development tools
     basedpyright

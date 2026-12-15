@@ -1,5 +1,6 @@
 [pager]
 	branch = false
+	diff = delta tui
 [user]
 	name = mixinit
 	email = "139194224+badiwidya@users.noreply.github.com"
