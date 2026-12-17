@@ -52,6 +52,7 @@ in
         ++ python3Packages.markitdown.optional-dependencies.pdf
         ++ python3Packages.markitdown.optional-dependencies.docx;
     }))
+    poppler-utils
 
     # Development tools
     basedpyright
@@ -70,6 +71,7 @@ in
     nil
     nixfmt
     prettier
+    python3
     ruff
     tree-sitter
     typescript-language-server
