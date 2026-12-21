@@ -15,6 +15,11 @@
       efi.canTouchEfiVariables = true;
     };
 
+    tmp = {
+      useTmpfs = false;
+      cleanOnBoot = true;
+    };
+
     # blacklistedKernelModules = [ "nouveau" ];
     kernelPackages = pkgs.linuxPackages_latest;
   };
