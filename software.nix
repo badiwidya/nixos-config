@@ -53,7 +53,7 @@ in
         ++ python3Packages.markitdown.optional-dependencies.docx;
     }))
     poppler-utils
-    yq
+    yq-go
     wl-clipboard
 
     # Development tools
