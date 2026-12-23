@@ -25,7 +25,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
+vim.lsp.config("qmlls", {
+  cmd = { "qmlls", "-E" },
+  filetypes = { "qml", "qmljs" },
+})
+
 vim.lsp.enable({
+  "qmlls",
   "basedpyright",
   "ruff",
   "gopls",

@@ -79,6 +79,7 @@ in
     typescript-language-server
     uv
     vscode-langservers-extracted
+    kdePackages.qtdeclarative
   ];
 
   programs.appimage = {
