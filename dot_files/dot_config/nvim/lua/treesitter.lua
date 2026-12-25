@@ -4,7 +4,7 @@ local ensure_installed = {
   "python", "go", "javascript", "html",
   "json", "make", "typescript", "tsx",
   "yaml", "jsdoc", "bash", "zsh", "lua",
-  "xml", "typst",
+  "xml", "typst", "c", "cpp",
 }
 
 treesitter.install(ensure_installed)

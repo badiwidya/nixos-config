@@ -37,7 +37,7 @@ vim.lsp.enable({
   "gopls",
   "nil_ls",
   -- "vtsls",
-  -- "clangd",
+  "clangd",
   "html",
   "cssls",
   -- "tailwindcss",

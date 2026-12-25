@@ -12,6 +12,7 @@ local palette = util.palette_extend({
 	fg      = hsluv '{{ colors.on_background.default.hex }}',
 	comment = hsluv '{{ colors.on_surface_variant.default.hex }}',
 	primary = hsluv '{{ colors.primary.default.hex }}',
+	type    = hsluv '{{ colors.secondary.default.hex }}',
 	string  = hsluv '{{ colors.tertiary.default.hex }}',
 }, bg)
 
@@ -27,7 +28,7 @@ local specs = lush.extends({ base_specs }).with(function()
 		Normal     { fg = palette.fg },
 		Identifier { fg = palette.fg },
 		Function   { fg = palette.fg },
-		Type       { fg = palette.fg },
+		Type       { fg = palette.type },
 		Number     { fg = palette.fg },
 		Boolean    { fg = palette.fg },
 		Operator   { fg = palette.fg },
@@ -43,16 +44,18 @@ local specs = lush.extends({ base_specs }).with(function()
 		Character  { fg = palette.string },
 		Delimiter  { fg = palette.fg },
 
-		Comment    { fg = palette.comment, gui = 'italic' },
+		Comment    { fg = palette.comment.mix(palette.bg, 10), gui = 'italic' },
 
-		LineNr       { fg = palette.comment },
-		IncSearch    { fg = palette.bg, bg = palette.primary, gui = 'bold' },
-		Search       { fg = palette.primary, bg = palette.primary.mix(palette.bg, 60) },
-
+		LineNr       { fg = palette.comment.mix(palette.bg, 30) },
 		CursorLineNr { fg = palette.primary, gui = 'bold' },
-		CursorLine   { bg = palette.bg.darken(4) },
-		Visual       { fg = palette.fg, bg = palette.primary.mix(palette.bg, 75) },
-		VisualNOS    { fg = palette.fg, bg = palette.primary.mix(palette.bg, 75) },
+		MatchParen   { fg = palette.primary, gui = 'bold,underline' },
+
+		Search       { fg = palette.primary, bg = palette.primary.mix(palette.bg, 70) },
+		IncSearch    { fg = palette.bg, bg = palette.primary, gui = 'bold' },
+		CurSearch    { IncSearch },
+
+		Visual       { fg = palette.fg, bg = palette.primary.mix(palette.bg, 55) },
+		VisualNOS    { Visual },
 		Cursor       { bg = palette.fg, fg = palette.bg },
 	}
 end)

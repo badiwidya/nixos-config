@@ -2,8 +2,10 @@ vim.g.netrw_banner = 0
 
 vim.opt.number = true
 vim.opt.relativenumber = true
--- vim.opt.cursorline = true
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = "number"
 vim.opt.scrolloff = 5
+vim.opt.updatetime = 300
 
 vim.opt.inccommand = "split"
 vim.opt.splitbelow = true
@@ -38,5 +40,9 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.diagnostic.config({
-  virtual_text = true,
+  virtual_text = { current_line = true },
+  signs = true,
+  underline = true,
+  severity_sort = true,
+  update_in_insert = false,
 })
