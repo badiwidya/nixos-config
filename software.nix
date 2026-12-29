@@ -1,5 +1,11 @@
 { inputs, pkgs, ... }:
 let
+  # Temporary: pandas-stubs pulls broken PyTables into pdfplumber's tests.
+  markitdownPkg = pkgs.python3Packages.markitdown.override {
+    pdfplumber = pkgs.python3Packages.pdfplumber.overridePythonAttrs (old: {
+      nativeCheckInputs = builtins.filter (p: (p.pname or "") != "pandas-stubs") old.nativeCheckInputs;
+    });
+  };
   heliumAppImageRunner = pkgs.appimage-run.overrideAttrs (previous: {
     # Expose the Noctalia-managed policy directory inside Helium's FHS environment.
     extraBwrapArgs = (previous.extraBwrapArgs or [ ]) ++ [
@@ -46,11 +52,11 @@ in
     typst
     typstyle
     tinymist
-    (markitdown.overridePythonAttrs (old: {
+    ((python3Packages.toPythonApplication markitdownPkg).overridePythonAttrs (old: {
       dependencies =
         (old.dependencies or [ ])
-        ++ python3Packages.markitdown.optional-dependencies.pdf
-        ++ python3Packages.markitdown.optional-dependencies.docx;
+        ++ markitdownPkg.optional-dependencies.pdf
+        ++ markitdownPkg.optional-dependencies.docx;
     }))
     poppler-utils
     yq-go
