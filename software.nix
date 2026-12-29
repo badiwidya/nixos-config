@@ -42,6 +42,7 @@ in
     fd
     fzf
     jq
+    just
     neovim
     ripgrep
     tmux
