@@ -32,9 +32,12 @@ in
       exec ${heliumAppImageRunner}/bin/appimage-run "$HOME/AppImages/helium.appimage" "$@"
     '')
 
-    # CLI Utilities
+    # CLI utilities
+    bat
     bubblewrap
     btop
+    chezmoi
+    delta
     eza
     fd
     fzf
@@ -44,23 +47,22 @@ in
     tmux
     unzip
     wget
+    wl-clipboard
     yazi
+    yq-go
     zoxide
-    chezmoi
-    delta
-    bat
+
+    # Publishing and document tools
+    poppler-utils
+    tinymist
     typst
     typstyle
-    tinymist
     ((python3Packages.toPythonApplication markitdownPkg).overridePythonAttrs (old: {
       dependencies =
         (old.dependencies or [ ])
         ++ markitdownPkg.optional-dependencies.pdf
         ++ markitdownPkg.optional-dependencies.docx;
     }))
-    poppler-utils
-    yq-go
-    wl-clipboard
 
     # Development tools
     basedpyright
@@ -75,6 +77,7 @@ in
     golangci-lint
     gopls
     gotools
+    kdePackages.qtdeclarative
     lazygit
     luau
     luau-lsp
@@ -88,7 +91,6 @@ in
     typescript-language-server
     uv
     vscode-langservers-extracted
-    kdePackages.qtdeclarative
   ];
 
   programs.appimage = {
@@ -100,8 +102,8 @@ in
     enable = true;
     libraries = with pkgs; [
       glib
-      oniguruma
       icu
+      oniguruma
       sqlite
     ];
   };
