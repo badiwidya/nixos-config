@@ -70,11 +70,14 @@ in
     gopls
     gotools
     lazygit
+    luau
+    luau-lsp
     nil
     nixfmt
     prettier
     python3
     ruff
+    stylua
     tree-sitter
     typescript-language-server
     uv

@@ -30,8 +30,30 @@ vim.lsp.config("qmlls", {
   filetypes = { "qml", "qmljs" },
 })
 
+vim.lsp.config("luau_lsp", {
+  root_markers = { { "noctalia.d.luau", "plugin.toml", ".luaurc", ".git" } },
+  settings = {
+    ["luau-lsp"] = {
+      platform = { type = "standard" },
+      types = { roblox = false },
+      sourcemap = { enabled = false },
+    },
+  },
+  -- Standalone luau-lsp needs definition files on the command line.
+  cmd = function(dispatchers, config)
+    local cmd = { "luau-lsp", "lsp" }
+    local root = config.root_dir
+    local definitions = root and (root .. "/noctalia.d.luau")
+    if definitions and vim.fn.filereadable(definitions) == 1 then
+      table.insert(cmd, "--definitions:@noctalia=" .. definitions)
+    end
+    return vim.lsp.rpc.start(cmd, dispatchers, { cwd = root })
+  end,
+})
+
 vim.lsp.enable({
   "qmlls",
+  "luau_lsp",
   "basedpyright",
   "ruff",
   "gopls",

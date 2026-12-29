@@ -3,7 +3,7 @@ local treesitter = require("nvim-treesitter")
 local ensure_installed = {
   "python", "go", "javascript", "html",
   "json", "make", "typescript", "tsx",
-  "yaml", "jsdoc", "bash", "zsh", "lua",
+  "yaml", "jsdoc", "bash", "zsh", "lua", "luau",
   "xml", "typst", "c", "cpp",
 }
 

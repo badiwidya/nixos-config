@@ -5,6 +5,12 @@ conform.setup({
 	-- 	timeout_ms = 500,
 	-- },
 	formatters_by_ft = {
+		lua = {
+			"stylua",
+		},
+		luau = {
+			"stylua",
+		},
 		nix = {
 			"nixfmt",
 		},
@@ -38,6 +44,13 @@ conform.setup({
 		typst = {
 			"typstyle"
 		},
+	},
+	formatters = {
+		stylua = function(bufnr)
+			if vim.bo[bufnr].filetype == "luau" then
+				return { prepend_args = { "--syntax", "Luau" } }
+			end
+		end,
 	},
 })
 
