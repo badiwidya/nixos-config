@@ -1,9 +1,12 @@
 local conform = require("conform")
 
 conform.setup({
-	-- format_on_save = {
-	-- 	timeout_ms = 500,
-	-- },
+	format_on_save = function(bufnr)
+		if vim.bo[bufnr].filetype == "markdown" then
+			return
+		end
+		return { timeout_ms = 1000 }
+	end,
 	formatters_by_ft = {
 		lua = {
 			"stylua",
@@ -32,10 +35,10 @@ conform.setup({
 		markdown = {
 			"prettierd"
 		},
-		tsx = {
+		typescriptreact = {
 			"prettierd"
 		},
-		jsx = {
+		javascriptreact = {
 			"prettierd"
 		},
 		html = {
