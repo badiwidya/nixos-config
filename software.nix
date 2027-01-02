@@ -1,5 +1,26 @@
 { inputs, pkgs, ... }:
 let
+  androidBuildToolsVersion = "37.0.0";
+  androidSdk =
+    (pkgs.androidenv.composeAndroidPackages {
+      platformVersions = [
+        "36"
+        "37.0"
+        "37.2"
+      ];
+      buildToolsVersions = [
+        "36.0.0"
+        androidBuildToolsVersion
+      ];
+      toolsVersion = null; # Skip the obsolete SDK Tools package.
+      includeCmake = false;
+      includeEmulator = true;
+      includeSystemImages = true;
+      systemImageTypes = [ "default" ];
+      abiVersions = [ "x86_64" ];
+    }).androidsdk;
+  androidHome = "${androidSdk}/libexec/android-sdk";
+
   # Temporary: pandas-stubs pulls broken PyTables into pdfplumber's tests.
   markitdownPkg = pkgs.python3Packages.markitdown.override {
     pdfplumber = pkgs.python3Packages.pdfplumber.overridePythonAttrs (old: {
@@ -92,7 +113,29 @@ in
     typescript-language-server
     uv
     vscode-langservers-extracted
+
+    # Android development and device testing
+    androidSdk
+    (lib.hiPrio android-cli)
+    (gradle_9.override { java = jdk21; })
+    maestro
+    scrcpy
+    kotlin-language-server
+    ktlint
   ];
+
+  nixpkgs.config.android_sdk.accept_license = true;
+
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk21;
+  };
+
+  environment.variables = {
+    ANDROID_HOME = androidHome;
+    # Use the Nix-patched AAPT2 binary for Android Gradle builds.
+    GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidHome}/build-tools/${androidBuildToolsVersion}/aapt2";
+  };
 
   virtualisation.docker = {
     enable = true;
