@@ -137,6 +137,8 @@ in
     GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidHome}/build-tools/${androidBuildToolsVersion}/aapt2";
   };
 
+  services.flatpak.enable = true;
+
   virtualisation.docker = {
     enable = true;
   };
